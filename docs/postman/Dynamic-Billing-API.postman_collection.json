@@ -1,0 +1,530 @@
+{
+  "info": {
+    "_postman_id": "7ef7a264-cf50-4aeb-97d9-c75366cda623",
+    "name": "Dynamic Billing Software API",
+    "description": "End-to-end API requests for login, invitations, password reset, Super Admin setup, workspace administration, branding, billing, configurable modules, custom fields, audit logs, notifications and profile. Use a Super Admin token for platform endpoints and a Workspace Admin/member token for workspace endpoints. Replace sample IDs with your own response IDs and apply the required database migrations before testing business and dynamic records.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "resetToken", "value": "" },
+    { "key": "workspaceId", "value": "12" },
+    { "key": "customerId", "value": "31" },
+    { "key": "productId", "value": "44" },
+    { "key": "invoiceId", "value": "52" },
+    { "key": "paymentId", "value": "72" },
+    { "key": "notificationId", "value": "81" },
+    { "key": "moduleKey", "value": "assets" },
+    { "key": "moduleId", "value": "4" },
+    { "key": "recordId", "value": "101" },
+    { "key": "fieldId", "value": "15" },
+    { "key": "workspaceUserId", "value": "7" },
+    { "key": "platformRoleId", "value": "2" },
+    { "key": "workspaceRoleId", "value": "2" },
+    { "key": "permissionId", "value": "3" },
+    { "key": "menuId", "value": "5" },
+    { "key": "workflowId", "value": "6" }
+  ],
+  "item": [
+    {
+      "name": "Authentication and workspace",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"your-password\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Request password reset OTP",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/forgot-password"
+          }
+        },
+        {
+          "name": "Verify password reset OTP",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"otp\": \"123456\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/verify-otp"
+          }
+        },
+        {
+          "name": "Reset password",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resetToken\": \"{{resetToken}}\",\n  \"newPassword\": \"Choose-a-strong-password\",\n  \"confirmPassword\": \"Choose-a-strong-password\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/auth/reset-password"
+          }
+        },
+        {
+          "name": "Accept workspace invitation",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "noauth" },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"invitation-token-from-email\",\n  \"newPassword\": \"Choose-a-strong-password\",\n  \"confirmPassword\": \"Choose-a-strong-password\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/invitations/accept"
+          }
+        },
+        {
+          "name": "List my workspaces",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-selection" }
+        },
+        {
+          "name": "Get workspace branding",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-branding/{{workspaceId}}" }
+        },
+        {
+          "name": "Update workspace branding (Super Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"logo_url\": \"https://example.com/company-logo.png\",\n  \"primary_color\": \"#6547B8\",\n  \"secondary_color\": \"#4338CA\",\n  \"accent_color\": \"#F59E0B\",\n  \"background_color\": \"#F8FAFC\",\n  \"surface_color\": \"#FFFFFF\",\n  \"text_color\": \"#1E293B\",\n  \"font_family\": \"Inter\",\n  \"theme_mode\": \"light\",\n  \"sidebar_style\": \"brand\",\n  \"welcome_message\": \"Welcome to Mad House\",\n  \"border_radius\": \"10px\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/branding/{{workspaceId}}"
+          }
+        },
+        {
+          "name": "Get rendered workspace navigation",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-navigation/{{workspaceId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        { "name": "List / search customers", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/customers?search=acme&status=active" } },
+        {
+          "name": "Create customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Patel\",\n  \"company_name\": \"Acme Works\",\n  \"email\": \"asha@example.com\",\n  \"phone\": \"+91 9876543210\",\n  \"tax_number\": \"GSTIN-EXAMPLE\",\n  \"billing_address\": \"12 Market Road, Pune\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/business/{{workspaceId}}/customers"
+          }
+        },
+        { "name": "Get customer", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/customers/{{customerId}}" } },
+        {
+          "name": "Update customer",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Patel\",\n  \"company_name\": \"Acme Works\",\n  \"email\": \"asha@example.com\",\n  \"phone\": \"+91 9876543210\",\n  \"tax_number\": \"GSTIN-EXAMPLE\",\n  \"billing_address\": \"12 Market Road, Pune\",\n  \"status\": \"active\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/business/{{workspaceId}}/customers/{{customerId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products and services",
+      "item": [
+        { "name": "List / search products", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/products?search=design&status=active" } },
+        {
+          "name": "Create product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Design consultation\",\n  \"sku\": \"CONSULT-01\",\n  \"description\": \"One-hour consultation\",\n  \"unit\": \"hour\",\n  \"price\": 2500,\n  \"tax_rate\": 18\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/business/{{workspaceId}}/products"
+          }
+        },
+        { "name": "Get product", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/products/{{productId}}" } },
+        {
+          "name": "Update product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Design consultation\",\n  \"sku\": \"CONSULT-01\",\n  \"description\": \"One-hour consultation\",\n  \"unit\": \"hour\",\n  \"price\": 2500,\n  \"tax_rate\": 18,\n  \"status\": \"active\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/business/{{workspaceId}}/products/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invoices",
+      "item": [
+        { "name": "List / filter invoices", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/invoices?status=issued" } },
+        {
+          "name": "Create draft invoice",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customer_id\": {{customerId}},\n  \"issue_date\": \"2026-12-08\",\n  \"due_date\": \"2026-12-30\",\n  \"notes\": \"Thank you for your business.\",\n  \"items\": [\n    { \"product_id\": {{productId}}, \"description\": \"Design consultation\", \"quantity\": 2, \"unit_price\": 2500, \"discount_amount\": 250, \"tax_rate\": 18 },\n    { \"description\": \"Project setup\", \"quantity\": 1, \"unit_price\": 1000, \"discount_amount\": 0, \"tax_rate\": 0 }\n  ]\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/business/{{workspaceId}}/invoices"
+          }
+        },
+        { "name": "Get invoice details", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/invoices/{{invoiceId}}" } },
+        {
+          "name": "Update draft invoice",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"customer_id\": {{customerId}},\n  \"issue_date\": \"2026-12-08\",\n  \"due_date\": \"2026-12-30\",\n  \"notes\": \"Updated draft.\",\n  \"items\": [\n    { \"product_id\": {{productId}}, \"description\": \"Design consultation\", \"quantity\": 2, \"unit_price\": 2500, \"discount_amount\": 250, \"tax_rate\": 18 }\n  ]\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/business/{{workspaceId}}/invoices/{{invoiceId}}"
+          }
+        },
+        { "name": "Issue draft invoice", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/business/{{workspaceId}}/invoices/{{invoiceId}}/issue" } },
+        { "name": "Cancel unpaid invoice", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/business/{{workspaceId}}/invoices/{{invoiceId}}/cancel" } }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        { "name": "List payments", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/payments" } },
+        {
+          "name": "Record payment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"invoice_id\": {{invoiceId}},\n  \"amount\": 2000,\n  \"payment_method\": \"upi\",\n  \"payment_date\": \"2026-12-08\",\n  \"reference_number\": \"UPI-REF-001\",\n  \"note\": \"Advance payment\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/business/{{workspaceId}}/payments"
+          }
+        },
+        { "name": "Get payment receipt", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/payments/{{paymentId}}" } }
+      ]
+    },
+    {
+      "name": "Reports, notifications and profile",
+      "item": [
+        { "name": "Reports dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/reports" } },
+        { "name": "Sales report", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/reports/sales?from=2026-12-01&to=2026-12-31" } },
+        { "name": "Payment report", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/reports/payments?from=2026-12-01&to=2026-12-31" } },
+        { "name": "List notifications", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/notifications" } },
+        { "name": "Mark notification read", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/business/{{workspaceId}}/notifications/{{notificationId}}/read" } },
+        { "name": "Get my profile", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/profile" } },
+        {
+          "name": "Update my profile",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"full_name\": \"Asha Patel\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/business/{{workspaceId}}/profile"
+          }
+        },
+        { "name": "List audit logs (Workspace Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/api/business/{{workspaceId}}/audit-logs?limit=100" } }
+      ]
+    },
+    {
+      "name": "Super Admin control center",
+      "item": [
+        { "name": "List all workspaces", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspaces" } },
+        {
+          "name": "Create workspace and invite its admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"workspace_name\": \"Example Services\", \"business_type\": \"IT Services\", \"admin_name\": \"Riya Shah\", \"admin_email\": \"riya@example.com\", \"phone\": \"+91 9000000000\", \"address\": \"Pune, India\", \"branding\": { \"primary_color\": \"#52785A\", \"secondary_color\": \"#35523A\", \"accent_color\": \"#E6C969\", \"background_color\": \"#F1F7F0\", \"surface_color\": \"#FBFDF9\", \"text_color\": \"#17221A\", \"font_family\": \"Inter\", \"theme_mode\": \"light\", \"sidebar_style\": \"light\", \"border_radius\": \"8px\" } }",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/workspaces"
+          }
+        },
+        { "name": "Get workspace details", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspaces/{{workspaceId}}" } },
+        {
+          "name": "Change workspace status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"status\": \"active\" }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspaces/{{workspaceId}}/status"
+          }
+        },
+        { "name": "List platform modules", "request": { "method": "GET", "url": "{{baseUrl}}/api/modules" } },
+        {
+          "name": "Create platform module",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"module_name\": \"Assets\", \"module_key\": \"assets\", \"category\": \"Operations\", \"description\": \"Track company assets\", \"icon\": \"Boxes\", \"supports_create\": true, \"supports_read\": true, \"supports_update\": true, \"supports_delete\": false, \"supports_archive\": true, \"status\": \"active\" }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/modules"
+          }
+        },
+        {
+          "name": "Change platform module status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"status\": \"active\" }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/modules/{{moduleId}}/status"
+          }
+        },
+        { "name": "List global module fields", "request": { "method": "GET", "url": "{{baseUrl}}/api/modules/{{moduleId}}/fields" } },
+        {
+          "name": "Create global module field",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"field_label\": \"Asset name\", \"field_key\": \"asset_name\", \"field_type\": \"text\", \"placeholder\": \"Enter asset name\", \"is_required\": true, \"is_visible\": true, \"display_order\": 1, \"options\": [], \"validation_rules\": {} }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/modules/{{moduleId}}/fields"
+          }
+        },
+        { "name": "List platform menus", "request": { "method": "GET", "url": "{{baseUrl}}/api/menus" } },
+        {
+          "name": "Create platform menu",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"menu_name\": \"Assets\", \"menu_path\": \"/workspace/modules/assets\", \"menu_icon\": \"Boxes\", \"module_id\": {{moduleId}}, \"parent_id\": null, \"display_order\": 10, \"is_visible\": true }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/menus"
+          }
+        },
+        { "name": "List platform roles", "request": { "method": "GET", "url": "{{baseUrl}}/api/roles" } },
+        {
+          "name": "Create platform role",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"role_name\": \"Billing Analyst\", \"description\": \"Can review billing and reports\" }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/roles"
+          }
+        },
+        { "name": "List permissions", "request": { "method": "GET", "url": "{{baseUrl}}/api/permissions" } },
+        {
+          "name": "Assign permissions to platform role",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"permissions\": [ { \"permission_id\": {{permissionId}}, \"allowed\": 1 } ] }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/permissions/role/{{platformRoleId}}"
+          }
+        },
+        { "name": "Get global settings", "request": { "method": "GET", "url": "{{baseUrl}}/api/global-settings" } },
+        {
+          "name": "Save global settings",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"settings\": { \"default_currency\": \"INR\", \"timezone\": \"Asia/Kolkata\", \"date_format\": \"DD/MM/YYYY\", \"maintenance_mode\": false, \"email_notifications\": true } }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/global-settings"
+          }
+        },
+        { "name": "List platform workflows", "request": { "method": "GET", "url": "{{baseUrl}}/api/workflows" } },
+        {
+          "name": "Create platform workflow definition",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"workflow_name\": \"Asset review\", \"description\": \"Review new asset records\", \"module_id\": {{moduleId}}, \"status\": \"draft\", \"steps\": [ { \"step_name\": \"Manager review\", \"step_order\": 1, \"assigned_role_id\": {{platformRoleId}}, \"next_step_order\": 2 }, { \"step_name\": \"Complete\", \"step_order\": 2, \"assigned_role_id\": null } ] }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workflows"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Workspace administration",
+      "item": [
+        { "name": "List workspace users", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-users/{{workspaceId}}" } },
+        { "name": "List workspace roles", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-roles/{{workspaceId}}" } },
+        {
+          "name": "Invite workspace user",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"full_name\": \"Asha Patel\", \"email\": \"asha@example.com\", \"role_id\": {{workspaceRoleId}} }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-users/{{workspaceId}}"
+          }
+        },
+        {
+          "name": "Change workspace user status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"status\": \"active\" }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-users/{{workspaceId}}/{{workspaceUserId}}/status"
+          }
+        },
+        {
+          "name": "Create workspace role",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"role_name\": \"Sales Staff\", \"description\": \"Manages customer and invoice records\" }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-roles/{{workspaceId}}"
+          }
+        },
+        { "name": "Get workspace role permissions", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-permissions/{{workspaceId}}/{{workspaceRoleId}}" } },
+        {
+          "name": "Save workspace role permissions",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"permissionIds\": [ {{permissionId}} ] }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-permissions/{{workspaceId}}/{{workspaceRoleId}}"
+          }
+        },
+        { "name": "List workspace modules", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-modules/{{workspaceId}}" } },
+        {
+          "name": "Enable workspace module",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"is_enabled\": true }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-modules/{{workspaceId}}/{{moduleId}}"
+          }
+        },
+        { "name": "List workspace menus", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-menus/{{workspaceId}}" } },
+        { "name": "List modules available for workspace menus", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-menus/{{workspaceId}}/modules" } },
+        {
+          "name": "Create workspace menu",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"menu_name\": \"Assets\", \"menu_path\": \"/workspace/modules/assets\", \"menu_icon\": \"Boxes\", \"module_id\": {{moduleId}}, \"parent_id\": null, \"display_order\": 10 }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-menus/{{workspaceId}}"
+          }
+        },
+        { "name": "Get workspace workflows", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-workflows/{{workspaceId}}" } },
+        {
+          "name": "Create workspace workflow definition",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"workflow_name\": \"Asset review\", \"description\": \"Review new asset records\", \"module_id\": {{moduleId}}, \"steps\": [ { \"step_name\": \"Manager review\", \"assigned_role_id\": {{workspaceRoleId}} } ] }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-workflows/{{workspaceId}}"
+          }
+        },
+        {
+          "name": "Get workspace general settings",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-general-settings/{{workspaceId}}" }
+        },
+        {
+          "name": "Save workspace general settings",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"workspace_name\": \"Example Services\", \"business_type\": \"IT Services\", \"phone\": \"+91 9000000000\", \"address\": \"Pune, India\", \"admin_contact_name\": \"Riya Shah\", \"admin_contact_email\": \"riya@example.com\", \"timezone\": \"Asia/Kolkata\", \"date_format\": \"DD/MM/YYYY\", \"language\": \"en\", \"notification_email\": \"billing@example.com\", \"enable_notifications\": true }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-general-settings/{{workspaceId}}"
+          }
+        },
+        { "name": "Get invoice settings", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-invoice-settings/{{workspaceId}}" } },
+        {
+          "name": "Save invoice settings",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"invoice_prefix\": \"INV\", \"invoice_start_number\": \"1001\", \"invoice_due_days\": \"30\", \"invoice_terms\": \"Payment due within 30 days\", \"invoice_notes\": \"Thank you for your business.\", \"invoice_show_logo\": true, \"invoice_show_tax\": true }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-invoice-settings/{{workspaceId}}"
+          }
+        },
+        { "name": "Get billing settings", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-billing-settings/{{workspaceId}}" } },
+        {
+          "name": "Save billing settings",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"billing_currency\": \"INR\", \"billing_tax_rate\": \"18\", \"billing_tax_type\": \"GST\", \"billing_payment_method\": \"upi,bank_transfer,cash\", \"billing_payment_status\": \"enabled\", \"billing_reminder_days\": \"7\", \"billing_late_fee\": \"0\", \"billing_enable_tax\": true, \"billing_enable_reminders\": true }", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-billing-settings/{{workspaceId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Configurable modules, fields and branding",
+      "item": [
+        { "name": "List enabled modules", "request": { "method": "GET", "url": "{{baseUrl}}/api/dynamic/{{workspaceId}}/modules" } },
+        { "name": "Get module metadata and fields", "request": { "method": "GET", "url": "{{baseUrl}}/api/dynamic/{{workspaceId}}/modules/{{moduleKey}}" } },
+        { "name": "List module records", "request": { "method": "GET", "url": "{{baseUrl}}/api/dynamic/{{workspaceId}}/modules/{{moduleKey}}/records?search=sample" } },
+        {
+          "name": "Create module record",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"data\": {\n    \"name\": \"Warehouse west\",\n    \"location\": \"Pune\",\n    \"capacity\": 120\n  }\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/dynamic/{{workspaceId}}/modules/{{moduleKey}}/records"
+          }
+        },
+        { "name": "Get module record", "request": { "method": "GET", "url": "{{baseUrl}}/api/dynamic/{{workspaceId}}/modules/{{moduleKey}}/records/{{recordId}}" } },
+        {
+          "name": "Update module record",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"data\": {\n    \"name\": \"Warehouse west\",\n    \"location\": \"Pune\",\n    \"capacity\": 135\n  }\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/dynamic/{{workspaceId}}/modules/{{moduleKey}}/records/{{recordId}}"
+          }
+        },
+        { "name": "Archive module record", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/dynamic/{{workspaceId}}/modules/{{moduleKey}}/records/{{recordId}}/archive" } },
+        { "name": "List fields for module (Workspace Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/api/workspace-fields/{{workspaceId}}/{{moduleId}}" } },
+        {
+          "name": "Create workspace custom field",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"field_label\": \"Site location\",\n  \"field_key\": \"site_location\",\n  \"field_type\": \"dropdown\",\n  \"placeholder\": \"Choose a location\",\n  \"is_required\": true,\n  \"is_visible\": true,\n  \"display_order\": 10,\n  \"options\": [\"Pune\", \"Mumbai\", \"Nashik\"],\n  \"validation_rules\": {}\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-fields/{{workspaceId}}/{{moduleId}}"
+          }
+        },
+        {
+          "name": "Deactivate workspace custom field",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"inactive\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/workspace-fields/{{workspaceId}}/{{moduleId}}/{{fieldId}}/status"
+          }
+        },
+        {
+          "name": "Platform branding",
+          "item": [
+            {
+              "name": "Get public platform branding",
+              "request": {
+                "method": "GET",
+                "auth": { "type": "noauth" },
+                "url": "{{baseUrl}}/api/platform-branding"
+              }
+            },
+            {
+              "name": "Update platform branding (Super Admin)",
+              "request": {
+                "method": "PUT",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"branding\": {\n    \"platform_name\": \"BillFlow\",\n    \"logo_url\": \"https://example.com/platform-logo.png\",\n    \"favicon_url\": \"https://example.com/favicon.ico\",\n    \"tagline\": \"Simplify your business. Amplify your growth.\",\n    \"description\": \"Manage billing and business operations from one platform.\",\n    \"primary_color\": \"#52785A\",\n    \"secondary_color\": \"#35523A\",\n    \"accent_color\": \"#E6C969\",\n    \"background_color\": \"#F1F7F0\",\n    \"surface_color\": \"#FBFDF9\",\n    \"text_color\": \"#17221A\",\n    \"font_family\": \"Inter\"\n  }\n}",
+                  "options": { "raw": { "language": "json" } }
+                },
+                "url": "{{baseUrl}}/api/platform-branding"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

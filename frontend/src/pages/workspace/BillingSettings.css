@@ -1,0 +1,109 @@
+.billing-settings-page {
+    padding: 28px;
+    color: #1e293b;
+}
+
+.billing-settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.billing-settings-header h1 {
+    font-size: 26px;
+    margin: 0 0 8px;
+}
+
+.billing-settings-header p {
+    color: #64748b;
+    margin: 0;
+}
+
+.billing-settings-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.billing-settings-card h2 {
+    font-size: 18px;
+    margin: 0 0 22px;
+}
+
+.billing-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.billing-settings-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.billing-settings-card input:not([type="checkbox"]),
+.billing-settings-card select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    margin-bottom: 20px;
+    background: white;
+}
+
+.billing-settings-card input:focus,
+.billing-settings-card select:focus {
+    border-color: #6366f1;
+}
+
+.billing-checkbox {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.billing-checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: #4f46e5;
+}
+
+.billing-save-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.billing-save-container button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.billing-save-container button:disabled {
+    opacity: 0.6;
+}
+
+@media (max-width: 700px) {
+    .billing-settings-page {
+        padding: 16px;
+    }
+
+    .billing-settings-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

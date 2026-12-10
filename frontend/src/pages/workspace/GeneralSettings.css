@@ -1,0 +1,127 @@
+.general-settings-page {
+    padding: 28px;
+    color: #1e293b;
+}
+
+.general-settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.general-settings-header h1 {
+    font-size: 26px;
+    margin: 0 0 8px;
+}
+
+.general-settings-header p {
+    color: #64748b;
+    margin: 0;
+}
+
+.general-settings-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.general-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #4f46e5;
+    margin-bottom: 22px;
+}
+
+.general-card-title h2 {
+    color: #1e293b;
+    font-size: 18px;
+    margin: 0;
+}
+
+.general-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 22px;
+}
+
+.general-settings-card label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.general-settings-card input:not([type="checkbox"]),
+.general-settings-card select,
+.general-settings-card textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+}
+
+.general-settings-card input:focus,
+.general-settings-card select:focus,
+.general-settings-card textarea:focus {
+    border-color: #6366f1;
+}
+
+.general-full-width {
+    grid-column: 1 / -1;
+}
+
+.general-settings-card textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.general-checkbox {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.general-checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: #4f46e5;
+}
+
+.general-save-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.general-save-container button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.general-save-container button:disabled {
+    opacity: 0.6;
+}
+
+@media (max-width: 700px) {
+    .general-settings-page {
+        padding: 16px;
+    }
+
+    .general-settings-grid {
+        grid-template-columns: 1fr;
+    }
+}
